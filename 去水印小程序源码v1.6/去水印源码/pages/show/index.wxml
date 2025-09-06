@@ -1,0 +1,24 @@
+<view class="container">
+    <view hidden="{{hidden}}" style="opacity:0;">
+        <canvas canvasId="draw" style="width:{{canvasWidth}}px;height:{{canvasHeight}}px"></canvas>
+    </view>
+    
+    <view class="tip-box">
+        <text class="tip-text">点击图片，长按保存</text>
+    </view>
+
+    <view class="image-container">
+        <image 
+            bindtap="previewImage" 
+            class="result-image" 
+            mode="aspectFit" 
+            src="{{showImage.url}}">
+        </image>
+    </view>
+
+    <view class="button-container">
+        <button bindtap="save" class="save-button">
+            <text class="button-text">保存到相册</text>
+        </button>
+    </view>
+</view>

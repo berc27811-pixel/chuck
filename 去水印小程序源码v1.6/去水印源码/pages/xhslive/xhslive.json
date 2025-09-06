@@ -1,0 +1,5 @@
+{
+	"usingComponents": {
+		"ad-counter": "/components/ad-counter/ad-counter"
+	}
+}

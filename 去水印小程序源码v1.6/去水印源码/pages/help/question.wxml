@@ -1,0 +1,185 @@
+<view class="question-container">
+  <!-- 保存教程视图 -->
+  <view class="question-card" wx:if="{{type=='save'}}">
+    <view class="question-header">
+      <view class="question-title" wx:if="{{platform=='android'||platform=='devtools'||platform=='windows'||platform=='mac'}}">长视频安卓浏览器下载教程</view>
+      <view class="question-title" wx:elif="{{platform=='ios'}}">长视频iOS手动下载教程</view>
+    </view>
+
+    <view class="tip-box">
+      <view class="tip-icon"></view>
+      <view class="tip-content">下载失败说明：微信限制下载文件大小，视频超过3分钟或者50M是不能直接保存到手机相册的。</view>
+    </view>
+
+    <block wx:if="{{platform=='android'||platform=='devtools'||platform=='windows'||platform=='mac'}}">
+      <view class="step-item">
+        <view class="step-number">1</view>
+        <view class="step-content">在小程序中复制解析后的视频链接</view>
+      </view>
+      <image class="guide-image" mode="widthFix" src="https://cdnpro.mz9.top/qsyapp/help/save01.png"></image>
+      
+      <view class="step-item">
+        <view class="step-number">2</view>
+        <view class="step-content">粘贴到QQ浏览器APP里并打开，打开底部中间"☰"按钮，找到并点击"更多工具"，再点击"资源嗅探"，最后下载即可，如有UC、夸克浏览器也可自行研究下载方法</view>
+      </view>
+      
+      <view class="step-item">
+        <view class="step-number">3</view>
+        <view class="step-content">如果在相册里找不到，请在文件管理器里找一下，长按可以移动到相册</view>
+      </view>
+      
+      <view class="step-item">
+        <view class="step-number">4</view>
+        <view class="step-content">有的视频下载后缀不是.mp4 请重命名修改一下即可</view>
+      </view>
+    </block>
+
+    <block wx:elif="{{platform=='ios'}}">
+      <view class="step-item">
+        <view class="step-number">1</view>
+        <view class="step-content">在小程序中复制解析后的视频链接</view>
+      </view>
+      <image class="guide-image" mode="widthFix" src="https://cdnpro.mz9.top/qsyapp/help/Snipaste_2025-05-22_17-11-45.png"></image>
+      
+      <view class="step-item">
+        <view class="step-number">2</view>
+        <view class="step-content">去APP STORE下载Documents by Readdle这个应用（可免费使用）</view>
+      </view>
+      <image class="guide-image" mode="widthFix" src="https://cdnpro.mz9.top/qsyapp/help/save02.png"></image>
+      
+      <view class="step-item">
+        <view class="step-number">3</view>
+        <view class="step-content">打开APP首页，点击右下角浏览器图标进入这个APP内置浏览器</view>
+      </view>
+      <image class="guide-image" mode="widthFix" src="https://cdnpro.mz9.top/qsyapp/help/save03.png"></image>
+      
+      <view class="step-item">
+        <view class="step-number">4</view>
+        <view class="step-content">在地址栏粘贴好刚从小程序中复制的视频链接</view>
+      </view>
+      <image class="guide-image" mode="widthFix" src="https://cdnpro.mz9.top/qsyapp/help/save04.png"></image>
+      
+      <view class="step-item">
+        <view class="step-number">5</view>
+        <view class="step-content">直接点击完成</view>
+      </view>
+      <image class="guide-image" mode="widthFix" src="https://cdnpro.mz9.top/qsyapp/help/save05.png"></image>
+      
+      <view class="step-item">
+        <view class="step-number">6</view>
+        <view class="step-content">下载完成后，返回APP首页，点击进入"下载"文件夹</view>
+      </view>
+      <image class="guide-image" mode="widthFix" src="https://cdnpro.mz9.top/qsyapp/help/save06.png"></image>
+      
+      <view class="step-item">
+        <view class="step-number">7</view>
+        <view class="step-content">找到刚才下载的视频，点击右下角三个点菜单，然后选择"移动"，将其移动到"照片"</view>
+      </view>
+      <image class="guide-image" mode="widthFix" src="https://cdnpro.mz9.top/qsyapp/help/save07.png"></image>
+    </block>
+  </view>
+
+  <!-- 常见问题解答视图 -->
+  <scroll-view class="scroll-container" scrollY scrollIntoView="{{toView}}" style="height: {{height}}px;" wx:else>
+    <!-- 复制链接问题 -->
+    <view class="question-card" id="question-copy">
+      <view class="question-header">
+        <view class="question-title">如何复制短视频app中的视频链接？</view>
+      </view>
+      <view class="question-content">
+        <image class="guide-image" mode="widthFix" src="https://cdnpro.mz9.top/qsyapp/help/copy01.png"></image>
+      </view>
+    </view>
+
+    <!-- 去水印问题 -->
+    <view class="question-card" id="question-matter">
+      <view class="question-header">
+        <view class="question-title">为什么有的视频去不掉水印？</view>
+      </view>
+      <view class="question-content">
+        <view class="content-text">视频作者发布的视频本身就带有水印（在对应的APP播放时视频里有水印显示），这种视频是无法去除水印的。</view>
+      </view>
+    </view>
+
+    <!-- 解析失败问题 -->
+    <view class="question-card" id="question-parse">
+      <view class="question-header">
+        <view class="question-title">为什么会提示解析失败？</view>
+      </view>
+      <view class="question-content">
+        <view class="content-item">
+          <view class="item-number">1</view>
+          <view class="item-text">刚发布不久的视频，平台需要对这条视频进行审核，没审核通过之前对外是屏蔽的，这种情况建议过一段时间再试试；可以尝试把视频链接复制好以后，在浏览器中打开，如果能打开看到视频说明已经通过审核了。</view>
+        </view>
+        <view class="content-item">
+          <view class="item-number">2</view>
+          <view class="item-text">如果视频是设置为私密或好友可见，这种视频是解析不了的，需要将视频设置为公开状态。</view>
+        </view>
+        <view class="content-item">
+          <view class="item-number">3</view>
+          <view class="item-text">可能在你复制了视频链接后不久原作者删除了这条视频。</view>
+        </view>
+        <view class="content-item">
+          <view class="item-number">4</view>
+          <view class="item-text">你提供的视频链接是目前不支持的平台的视频。（ins、影视、直播、网盘、社区交友类APP不支持）</view>
+        </view>
+        <view class="content-item">
+          <view class="item-number">5</view>
+          <view class="item-text">不是上面提到的问题还是去不了水印，这种情况请联系客服解决。</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 保存失败问题 -->
+    <view class="question-card" id="question-save">
+      <view class="question-header">
+        <view class="question-title">为什么会保存失败？</view>
+      </view>
+      <view class="question-content">
+        <view class="content-item">
+          <view class="item-number">1</view>
+          <view class="item-text">由于微信安全机制，保存视频及图片到手机相册会弹框询问用户授权同意，点击同意后才可以保存。如未同意权限，需要在小程序"我的"页面找到"权限管理"，然后打开"添加到相册"权限。</view>
+        </view>
+        <view class="content-item">
+          <view class="item-number">2</view>
+          <view class="item-text">
+            微信限制下载文件大小，视频如果超过50M是不能直接保存到手机相册的。这时候可以复制解析后的视频链接手动下载，点击查看
+            <navigator class="link-text" url="/pages/help/question?type=save">长视频手动下载教程</navigator>。
+          </view>
+        </view>
+        <view class="content-item">
+          <view class="item-number">3</view>
+          <view class="item-text">如果是安卓机下载成功后相册里找不到，请根据保存时提示的保存路径打开文件管理这个软件，按照这个路径查找你的视频。</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 下载进度问题 -->
+    <view class="question-card" id="question-fail">
+      <view class="question-header">
+        <view class="question-title">下载进度提示100%，没有提示保存成功？</view>
+      </view>
+      <view class="question-content">
+        <view class="content-item">
+          <view class="item-number">1</view>
+          <view class="item-text">请先添加到"我的小程序"，再从小程序最近使用列表中删除该小程序，然后重新打开尝试（弹框询问用户授权需同意）。</view>
+        </view>
+        <view class="content-item">
+          <view class="item-number">2</view>
+          <view class="item-text">
+            如果还是不行，可查看
+            <navigator class="link-text" url="/pages/help/question?type=save">长视频手动下载教程</navigator>
+            进行保存。
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 联系客服按钮 -->
+    <view class="contact-container">
+      <button class="contact-button" openType="contact">
+        <text>联系客服</text>
+      </button>
+    </view>
+  </scroll-view>
+</view>

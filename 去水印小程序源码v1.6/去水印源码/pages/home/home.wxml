@@ -1,0 +1,61 @@
+<!--pages/home/home.wxml-->
+<view class="containerhome">
+  <!-- 功能卡片区域 -->
+  <view class="card-section">
+    <view class="section-title">常用功能</view>
+    <view class="feature-grid">
+      <view class="feature-item" bindtap="goToVideoRemoval">
+        <view class="feature-icon video-icon"></view>
+        <text class="feature-name">视频去水印</text>
+      </view>
+      <view class="feature-item" bindtap="goToLiveAnalysis">
+        <view class="feature-icon live-icon"></view>
+        <text class="feature-name">实况解析</text>
+      </view>
+      <view class="feature-item" bindtap="goToDomains">
+        <view class="feature-icon domain-icon"></view>
+        <text class="feature-name">下载白名单</text>
+      </view>
+
+    </view>
+  </view>
+
+  <!-- 联系客服区域 -->
+  <view class="card-section">
+    <view class="section-title">联系客服</view>
+    <view bind:tap="kefu" class="service-container">
+      <view class="service-item" >
+        <view class="service-info">
+          <text class="service-title">小程序客服</text>
+          <text class="service-desc">微信：{{weixin}}</text>
+        </view>
+        <view class="service-button">联系我们</view>
+      </view>
+      <!-- <view class="service-divider"></view> -->
+    </view>
+  </view>
+
+  <!-- 推荐功能 -->
+  <view class="card-section">
+    <view class="section-title">推荐工具</view>
+    <view class="tool-cards">
+      <view bind:tap="goHelp" class="tool-card">
+        <view class="tool-info">
+          <text class="tool-name">使用帮助</text>
+          <text class="tool-desc">常见问题和详细教程</text>
+        </view>
+        <view class="tool-arrow"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部广告 -->
+  <view class="ad-container">
+    <ad-custom unit-id="{{customAdUnitId}}" bindload="adLoad" binderror="adError" bindclose="adClose"></ad-custom>
+  </view>
+
+  <!-- 底部版权 -->
+  <view class="footer">
+    <text class="copyright">去水印稳定版v1.6</text>
+  </view>
+</view>

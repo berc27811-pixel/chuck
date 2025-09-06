@@ -1,0 +1,55 @@
+<view class="domains-container">
+  <!-- 页面头部 -->
+  <view class="domains-header">
+    <view class="header-title">下载域名白名单</view>
+    <view class="header-subtitle">已收集 <text class="count-highlight">{{domains.length}}</text> 个域名</view>
+  </view>
+
+  <!-- 域名卡片 -->
+  <view class="domains-card">
+    <view class="card-header">
+      <view class="card-title">
+        <view class="title-icon"></view>
+        <text>合法下载域名列表</text>
+      </view>
+      <view class="card-badge">{{domains.length}}个</view>
+    </view>
+
+    <!-- 域名列表 -->
+    <scroll-view scroll-y class="domains-list" enable-flex>
+      <block wx:if="{{domains.length > 0}}">
+        <view class="domain-item" wx:for="{{domains}}" wx:key="index">
+          <view class="domain-text-container">
+            <text class="domain-text">{{item}}</text>
+          </view>
+        </view>
+      </block>
+      
+      <view class="empty-state" wx:else>
+        <view class="empty-icon"></view>
+        <text class="empty-text">暂无未授权域名记录</text>
+        <text class="empty-subtext">使用小程序后将自动记录所需域名</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 操作提示 -->
+  <view class="tip-card">
+    <view class="tip-icon"></view>
+    <view class="tip-content">
+      <text class="tip-title">开发者须知</text>
+      <text class="tip-text">请将这些域名添加到微信小程序管理后台(公众平台)的"downloadFile合法域名"中，以确保用户能正常下载内容。</text>
+    </view>
+  </view>
+
+  <!-- 底部操作按钮 -->
+  <view class="action-buttons">
+    <button class="action-button copy-button" bindtap="copyAllDomains">
+      <text>复制所有域名</text>
+    </button>
+    
+    <button class="action-button clear-button" bindtap="clearAll">
+      <text>清空记录</text>
+    </button>
+  </view>
+</view> 

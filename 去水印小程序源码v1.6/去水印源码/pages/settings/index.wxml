@@ -1,0 +1,27 @@
+<view class="container">
+  <view class="header">
+    <view class="title">下载设置</view>
+  </view>
+  
+  <view class="settings-section">
+    <view class="setting-item">
+      <view class="setting-label">启用中转下载</view>
+      <switch checked="{{enableProxy}}" bindchange="toggleEnableProxy" color="#07c160"/>
+    </view>
+    
+    <view class="setting-item">
+      <view class="setting-label">中转下载域名</view>
+      <input class="setting-input" 
+             value="{{proxyDomain}}" 
+             bindinput="onProxyDomainInput"
+             placeholder="请输入中转下载域名" />
+    </view>
+    
+    <view class="setting-tips">
+      <text>中转下载域名用于下载不在微信合法域名列表中的视频</text>
+      <text>格式示例: https://your-proxy-domain.com/download?url=</text>
+    </view>
+    
+    <button class="save-btn" bindtap="saveSettings">保存设置</button>
+  </view>
+</view> 

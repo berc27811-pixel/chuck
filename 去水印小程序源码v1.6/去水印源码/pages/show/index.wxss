@@ -1,0 +1,107 @@
+page {
+	background-color: #eee;
+	color: #757575;
+	height: 100%；;
+	margin: 0;
+	padding: 0;
+	width: 100%;
+}
+.tips,
+page {
+	font-size: 30rpx;
+}
+.tips {
+	background-color: #fb7299;
+	box-sizing: border-box;
+	color: #fff;
+	line-height: 100rpx;
+	min-height: 100rpx;
+	padding-left: 30rpx;
+}
+.image-box,
+.tips {
+	border-radius: 4rpx;
+	box-shadow: 0rpx 0rpx 20rpx rgba(0, 0, 0, 0.2);
+	margin: 25rpx;
+	width: 700rpx;
+}
+.image-box {
+	overflow-x: scroll;
+	overflow-y: hidden;
+}
+.image {
+	display: block;
+	margin: 0 auto;
+}
+.ad ad {
+	margin: 10px auto !important;
+	width: 90% !important;
+}
+.container {
+	min-height: 100vh;
+	background: #f8f8f8;
+	padding: 30rpx;
+	box-sizing: border-box;
+}
+
+.tip-box {
+	width: 500rpx;
+	margin: 40rpx auto;
+	padding: 20rpx 30rpx;
+	background: #fff;
+	border-radius: 16rpx;
+	box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+	text-align: center;
+	border: 2rpx solid rgba(76, 175, 80, 0.3);
+}
+
+.tip-text {
+	font-size: 28rpx;
+	color: #333;
+	font-weight: 500;
+	letter-spacing: 2rpx;
+}
+
+.image-container {
+	height: 65vh;
+	margin: 40rpx 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: #fff;
+	border-radius: 20rpx;
+	box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+	overflow: hidden;
+}
+
+.result-image {
+	height: 100%;
+	width: 100%;
+}
+
+.button-container {
+	padding: 0 40rpx;
+	margin-top: 40rpx;
+}
+
+.save-button {
+	background: #4caf50;
+	color: #fff;
+	height: 88rpx;
+	line-height: 88rpx;
+	border-radius: 44rpx;
+	font-size: 32rpx;
+	font-weight: 500;
+	box-shadow: 0 4rpx 12rpx rgba(76, 175, 80, 0.3);
+	border: none;
+	transition: all 0.3s ease;
+}
+
+.save-button:active {
+	transform: scale(0.98);
+	box-shadow: 0 2rpx 8rpx rgba(76, 175, 80, 0.2);
+}
+
+.button-text {
+	letter-spacing: 2rpx;
+}

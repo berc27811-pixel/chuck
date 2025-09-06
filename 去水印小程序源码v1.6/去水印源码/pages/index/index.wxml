@@ -1,0 +1,160 @@
+<view class="container">
+  <view class="navbar-header"></view>
+
+  <!-- 公告栏 -->
+  <view bindtap="tipKeFuMsg" class="notice-bar">
+    <i-notice-bar loop speed="2000" wx:if="{{description}}">{{description}}</i-notice-bar>
+  </view>
+
+  <!-- 顶部banner -->
+  <image class="banner" src="/images/xcxbanner.png" mode="widthFix"></image>
+
+  <!-- 主要内容区域 -->
+  <view class="main-content">
+    <!-- 输入框区域 -->
+    <view class="input-section">
+      <view class="input-box">
+        <input class="url-input" bindinput="inputChange" maxlength="-1" placeholder="请输入短视频链接" value="{{analysisUrl}}" />
+        <button class="submit-btn" bindtap="handleAnalysisTap">提取</button>
+      </view>
+      <text class="tips-text">提示：可直接在线原画质保存，如果下载时间过程请耐心等待</text>
+    </view>
+
+    <!-- 添加提取次数广告计数器 -->
+    <!-- <ad-counter type="extract"></ad-counter> -->
+
+    <!-- 快捷操作按钮 -->
+    <view class="quick-actions">
+      <button class="quick-btn" bindtap="pasteTap">
+        <!-- <view class="icon-paste"></view> -->
+        <text>粘贴地址</text>
+      </button>
+      <button class="quick-btn" bindtap="clearTap">
+        <!-- <view class="icon-clear"></view> -->
+        <text>清空地址</text>
+      </button>
+    </view>
+
+    <!-- 视频结果区域 -->
+    <block wx:if="{{!hideResult}}">
+      <!-- 视频结果 -->
+      <view class="video-result" wx:if="{{videoUrl}}">
+        <!-- 添加下载次数广告计数器 -->
+        <!-- <ad-counter type="download"></ad-counter> -->
+        
+        <!-- 选项卡导航 -->
+        <view class="tabs">
+          <view class="tab-item {{currentTab == 0 ? 'active' : ''}}" bindtap="switchTab" data-index="0">
+            <text>视频</text>
+          </view>
+          <view class="tab-item {{currentTab == 1 ? 'active' : ''}}" bindtap="switchTab" data-index="1">
+            <text>封面</text>
+          </view>
+          <view class="tab-item {{currentTab == 2 ? 'active' : ''}}" bindtap="switchTab" data-index="2">
+            <text>文案</text>
+          </view>
+        </view>
+
+        <!-- 选项卡内容 -->
+        <view class="tab-content">
+          <!-- 视频内容 -->
+          <view class="tab-pane {{currentTab == 0 ? 'active' : ''}}" wx:if="{{currentTab == 0}}">
+            <video class="video-player" id="myVideo" src="{{videoUrl}}" controls show-center-play-btn="{{true}}" show-play-btn="{{true}}" object-fit="cover" poster="{{videoPic}}"></video>
+          </view>
+
+          <!-- 封面内容 -->
+          <view class="tab-pane {{currentTab == 1 ? 'active' : ''}}" wx:if="{{currentTab == 1}}">
+            <view class="cover-container">
+              <image class="cover-image" src="{{videoPic}}" mode="aspectFit" bindtap="previewCover"></image>
+            </view>
+          </view>
+
+          <!-- 文案内容 -->
+          <view class="tab-pane {{currentTab == 2 ? 'active' : ''}}" wx:if="{{currentTab == 2}}">
+            <view class="desc-container">
+              <text class="desc-text">{{desc}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="result-actions">
+          <!-- 视频操作按钮 -->
+          <block wx:if="{{currentTab == 0}}">
+            <button class="result-btn primary" bindtap="saveTap">保存视频</button>
+            <button wx:if="{{showBackupDownload}}" class="result-btn primary backup-btn" bindtap="backupDownloadTap">备用下载</button>
+            <button class="result-btn secondary" bindtap="copyLinkTap">复制链接</button>
+          </block>
+
+          <!-- 封面操作按钮 -->
+          <block wx:if="{{currentTab == 1}}">
+            <button class="result-btn primary" bindtap="saveCover">保存封面</button>
+            <!-- <button class="result-btn secondary" bindtap="previewCover">预览封面</button> -->
+          </block>
+
+          <!-- 文案操作按钮 -->
+          <block wx:if="{{currentTab == 2}}">
+            <button class="result-btn primary" bindtap="copyDescTap">复制文案</button>
+          </block>
+        </view>
+      </view>
+
+      <!-- 图集结果 -->
+      <view class="images-result" wx:if="{{images && images.length}}">
+        <!-- 添加下载次数广告计数器 -->
+        <ad-counter type="download"></ad-counter>
+        
+        <!-- 选项卡导航 -->
+        <view class="tabs">
+          <view class="tab-item {{imageCurrentTab == 0 ? 'active' : ''}}" bindtap="switchImageTab" data-index="0">
+            <text>图集</text>
+          </view>
+          <view class="tab-item {{imageCurrentTab == 1 ? 'active' : ''}}" bindtap="switchImageTab" data-index="1">
+            <text>文案</text>
+          </view>
+        </view>
+        
+        <!-- 选项卡内容 -->
+        <view class="tab-content">
+          <!-- 图片内容 -->
+          <view class="tab-pane {{imageCurrentTab == 0 ? 'active' : ''}}" wx:if="{{imageCurrentTab == 0}}">
+            <view class="result-actions">
+              <button class="result-btn primary" bindtap="saveAllImages">保存全部</button>
+            </view>
+            <view class="images-grid">
+              <view class="image-item" wx:for="{{images}}" wx:key="index">
+                <image src="{{item}}" mode="aspectFill" class="grid-image" data-url="{{item}}" bindtap="previewImage"></image>
+                <view class="image-actions">
+                  <button class="image-btn" bindtap="saveSingleImage" data-url="{{item}}" data-index="{{index}}">保存</button>
+                </view>
+              </view>
+            </view>
+          </view>
+          
+          <!-- 文案内容 -->
+          <view class="tab-pane {{imageCurrentTab == 1 ? 'active' : ''}}" wx:if="{{imageCurrentTab == 1}}">
+            <view class="desc-container">
+              <text class="desc-text">{{desc}}</text>
+            </view>
+            <view class="result-actions">
+              <button class="result-btn primary" bindtap="copyDescTap">复制文案</button>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+    <ad-custom unit-id="{{customAdUnitId}}" bindload="adLoad" binderror="adError" bindclose="adClose">
+    </ad-custom>
+  </view>
+</view>
+
+<!-- 在页面底部添加下载进度弹窗 -->
+<view class="download-progress-modal" wx:if="{{showProgressModal}}">
+  <view class="progress-container">
+    <view class="progress-title">正在下载视频</view>
+    <view class="progress-bar-container">
+      <view class="progress-bar" style="width: {{downloadProgress + '%'}}"></view>
+    </view>
+    <view class="progress-text">{{downloadProgress + '%'}}</view>
+    <button class="cancel-btn" bindtap="cancelDownload">取消下载</button>
+  </view>
+</view>

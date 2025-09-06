@@ -1,0 +1,63 @@
+<!-- components/ad-counter/ad-counter.wxml -->
+<view class="ad-counter-container" wx:if="{{requireAd || isCompleted}}">
+  <view class="ad-counter-content {{isCompleted ? 'completed' : ''}}" bindtap="showTipInfo">
+    <view class="counter-icon">
+      <view class="icon-circle">
+        <view class="icon-inner">{{isCompleted ? '✓' : ''}}</view>
+      </view>
+    </view>
+    
+    <view class="counter-info">
+      <text class="counter-title">{{isCompleted ? (type === 'extract' ? '今日提取无需广告' : '今日下载无需广告') : (type === 'extract' ? '今日广告观看进度' : '今日下载广告进度')}}</text>
+      
+      <view class="progress-section" wx:if="{{!isCompleted}}">
+        <view class="counter-numbers">
+          <text class="counter-current">{{currentCount}}</text>
+          <text class="counter-separator">/</text>
+          <text class="counter-max">{{maxCount}}</text>
+        </view>
+        
+        <view class="progress-bar">
+          <view class="progress-inner" style="width: {{percentage + '%'}}"></view>
+        </view>
+      </view>
+      
+      <view class="completed-tag" wx:if="{{isCompleted}}">
+        <text>已完成</text>
+      </view>
+    </view>
+    
+    <view class="info-icon">i</view>
+  </view>
+  
+  <!-- 提示信息 -->
+  <view class="ad-counter-tip {{showTip ? 'show' : ''}}" catchtap="closeTip">
+    <view class="tip-content" catchtap="stopPropagation">
+      <view class="tip-header">
+        <view class="tip-title">广告观看说明</view>
+        <view class="tip-close-icon" catchtap="closeTip">×</view>
+      </view>
+      
+      <view class="tip-divider"></view>
+      
+      <view class="tip-text">
+        <view class="tip-item">
+          <view class="tip-bullet"></view>
+          <text>每日仅需观看{{maxCount}}次广告</text>
+        </view>
+        <view class="tip-item">
+          <view class="tip-bullet"></view>
+          <text>观看完成后，当天{{type === 'extract' ? '提取' : '下载'}}操作将无需再看广告</text>
+        </view>
+        <view class="tip-item">
+          <view class="tip-bullet"></view>
+          <text>观看进度在每日00:00重置</text>
+        </view>
+        <view class="tip-item" wx:if="{{isCompleted}}">
+          <view class="tip-bullet completed-bullet"></view>
+          <text class="completed-text">今日广告观看已完成，可以畅享{{type === 'extract' ? '提取' : '下载'}}功能</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view> 

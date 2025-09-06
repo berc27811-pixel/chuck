@@ -1,0 +1,144 @@
+<view class="container">
+  <view class="navbar-header"></view>
+
+  <!-- 顶部banner -->
+  <image class="banner" src="/images/xcxlivebanner.png" mode="widthFix"></image>
+
+  <!-- 主要内容区域 -->
+  <view class="main-content">
+    <!-- 输入框区域 -->
+    <view class="input-section">
+      <view class="input-box">
+        <input class="url-input" bindinput="inputChange" maxlength="-1" placeholder="请输入小某书live链接" value="{{analysisUrl}}" />
+        <button class="submit-btn" bindtap="handleAnalysisTap">提取</button>
+      </view>
+      <text class="tips-text">提示：目前只支持小某书live</text>
+    </view>
+    
+    <!-- 添加提取次数广告计数器 -->
+    <!-- <ad-counter type="extract"></ad-counter> -->
+
+    <!-- 快捷操作按钮 -->
+    <view class="quick-actions">
+      <button class="quick-btn" bindtap="pasteTap">
+        <text>粘贴地址</text>
+      </button>
+      <button class="quick-btn" bindtap="clearTap">
+        <text>清空地址</text>
+      </button>
+    </view>
+
+    <!-- 转换格式提示 -->
+    <view class="info-tip" bindtap="showTutorial">
+      <text class="info-text">通过『美图秀秀』把视频转换成livp格式</text>
+      <text class="tip-arrow">></text>
+    </view>
+
+<ad-custom wx:if="{{liveData && liveData.length ==  0}}" unit-id="{{customAdUnitId}}" bindload="adLoad" binderror="adError" bindclose="adClose">
+</ad-custom>
+
+    <!-- 视频结果区域 -->
+    <block wx:if="{{!hideResult}}">
+      <!-- 标题 -->
+      <view class="live-title" wx:if="{{desc}}">{{desc}}</view>
+      
+      <!-- 添加下载次数广告计数器 -->
+      <!-- <ad-counter type="download"></ad-counter> -->
+      
+      <!-- 批量操作按钮 -->
+      <view style="padding: 10px;">
+        <view class="batch-actions" wx:if="{{liveData && liveData.length > 0}}">
+          <button class="batch-btn" bindtap="saveAllImages"><text class="batch-icon image-icon"></text>批量保存封面</button>
+          <button class="batch-btn" bindtap="saveAllVideos"><text class="batch-icon video-icon"></text>批量保存视频</button>
+        </view>
+      </view>
+
+      <!-- Live 内容预览 -->
+      <view class="live-streams" wx:if="{{liveData && liveData.length > 0}}">
+        <block wx:for="{{liveData}}" wx:key="index">
+          <!-- 正常的直播内容项 -->
+          <view class="live-item">
+            <view class="live-preview" bindtap="previewLiveItem" data-index="{{index}}">
+              <image class="live-thumbnail" src="{{item.image}}" mode="aspectFill" lazy-load></image>
+              <view class="play-icon"></view>
+            </view>
+            <view class="live-actions">
+              <button class="action-btn save-image" bindtap="saveLiveImage" data-index="{{index}}">保存封面</button>
+              <button class="action-btn save-video" bindtap="saveLiveVideo" data-index="{{index}}">保存视频</button>
+            </view>
+          </view>
+
+          <!-- 每5个视频后插入广告 -->
+          <view class="ad-container" wx:if="{{(index+1) % 5 === 0 && (index+1) < liveData.length}}">
+            <ad-custom unit-id="{{customAdUnitId}}" bindload="adLoad" binderror="adError" bindclose="adClose">
+            </ad-custom>
+          </view>
+        </block>
+      </view>
+
+
+    </block>
+
+
+  </view>
+
+ 
+</view>
+
+
+
+<!-- 视频预览弹窗 -->
+<view class="video-preview-modal" wx:if="{{showVideoPreview}}">
+  <view class="video-preview-container">
+    <video class="preview-video" src="{{currentVideoUrl}}" autoplay controls></video>
+    <view class="preview-close" bindtap="closeVideoPreview">×</view>
+  </view>
+</view>
+
+<!-- 下载进度弹窗 -->
+<view class="download-progress-modal" wx:if="{{showProgressModal}}">
+  <view class="progress-container">
+    <view class="progress-title">正在下载{{isDownloadingVideo ? '视频' : '图片'}}</view>
+    <view class="progress-bar-container">
+      <view class="progress-bar" style="width: {{downloadProgress + '%'}}"></view>
+    </view>
+    <view class="progress-text">{{downloadProgress}}%</view>
+    <button class="cancel-btn" bindtap="cancelDownload">取消下载</button>
+  </view>
+</view>
+
+<!-- 批量下载进度弹窗 -->
+<view class="batch-progress-modal" wx:if="{{showBatchModal}}">
+  <view class="batch-container">
+    <view class="batch-title">批量下载中 ({{currentBatchIndex}}/{{totalBatchCount}})</view>
+    <view class="batch-progress-bar-container">
+      <view class="batch-progress-bar" style="width: {{batchProgress + '%'}}"></view>
+    </view>
+    <view class="batch-progress-text">{{batchProgress}}%</view>
+    <button class="cancel-btn" bindtap="cancelBatchDownload">取消下载</button>
+  </view>
+</view>
+
+<!-- 教程弹窗 -->
+<view class="tutorial-modal" wx:if="{{showTutorialModal}}" catchtouchmove="preventTouchMove">
+  <view class="tutorial-container">
+    <view class="tutorial-header">
+      <view class="tutorial-title">视频转换为livp格式教程</view>
+      <view class="tutorial-close" bindtap="closeTutorial">×</view>
+    </view>
+    
+    <scroll-view scroll-y class="tutorial-content">
+      <view class="tutorial-step">
+        <text class="step-desc">1. 打开美图秀秀软件首页中的【视频剪辑】，上传需要转换的视频，可以根据需求上传素材库、视频和视频配方等。</text>
+      </view>
+      
+      <image class="tutorial-image" src="https://pica.zhimg.com/v2-e92fafcefa784c63b826b166e039fef8_1440w.jpg" mode="widthFix" show-menu-by-longpress></image>
+      
+      <view class="tutorial-step">
+        <text class="step-desc">2. 点击【裁剪】得到合适的视频长度，点击右上角的三个点，选择【live实况】，设置分辨率和帧率，最后点击【保存到相册】即可。</text>
+      </view>
+      
+      <image class="tutorial-image" src="https://pic4.zhimg.com/v2-fbb3ce4bbd6e185b14f66d06aa3eb041_1440w.jpg" mode="widthFix" show-menu-by-longpress></image>
+    </scroll-view>
+  </view>
+</view>

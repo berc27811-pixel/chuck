@@ -1,0 +1,6 @@
+<view class="container">
+    <view class="containers"></view>
+    <view class="c"> 去水印是一款免费的小程序，欢迎您使用~ </view>
+</view>
+<ad-custom unit-id="{{customAdUnitId}}" bindload="adLoad" binderror="adError" bindclose="adClose"></ad-custom>
+<view></view>

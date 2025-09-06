@@ -1,0 +1,42 @@
+<!--pages/vip/index.wxml-->
+<view style="padding: 20px;">
+
+  <!-- 提示区域 - 更接近截图样式 -->
+  <view class="alert-section">
+    <view class="alert-content">
+      <text class="alert-title">接口额度已用完</text>
+      <text class="alert-desc">请联系小程序管理员或小程序源码作者获取更多额度</text>
+    </view>
+  </view>
+
+  <view class="content">
+    <!-- 接口链接区域 - 简化版本 -->
+    <view class="section-title">解析接口</view>
+    <view class="link-box">
+      <text class="link-text">https://api.mz9.top/</text>
+      <button bind:tap="copyApiLink" class="copy-btn">复制链接</button>
+    </view>
+
+    <!-- 教程文档区域 - 简化版本 -->
+    <view class="section-title">搭建同款(续费接口在教程最后一步)</view>
+    <view class="link-box">
+      <text class="link-text">请查看我们的使用教程，了解如何使搭建</text>
+      <button bind:tap="openTutorial" class="copy-btn">复制链接</button>
+    </view>
+
+    <view class="section-title">联系小程序管理员</view>
+    <view class="link-box">
+      <text class="link-text">{{weixin || '无'}}</text>
+      <button  bind:tap="kefu" class="copy-btn">复制微信</button>
+    </view>
+
+
+    <view class="section-title">联系源码作者</view>
+    <view class="link-box">
+      <text class="link-text">onecat2099</text>
+      <button bind:tap="copyWeChat"  class="copy-btn">复制微信</button>
+    </view>
+  </view>
+
+ 
+</view>
